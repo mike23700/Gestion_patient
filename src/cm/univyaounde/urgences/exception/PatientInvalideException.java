@@ -9,6 +9,14 @@ package exception;
  * try-catch systématique ; elle doit cependant être capturée et
  * affichée proprement côté IHM via JOptionPane.
  */
-public class PatientInvalideException extends Exception {
+public class PatientInvalideException extends RuntimeException {
+
+    public PatientInvalideException(String message) {
+        super(message);
+    }
+
+    public PatientInvalideException(String message, Throwable cause) {
+        super(message, cause);
+    }
 
 }
