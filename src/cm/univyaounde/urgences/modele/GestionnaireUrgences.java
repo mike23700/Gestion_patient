@@ -1,6 +1,5 @@
 package modele;
 
-import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.PriorityQueue;
@@ -68,7 +67,7 @@ public class GestionnaireUrgences {
         }
 
         try {
-            Method methode = patientDAO.getClass().getMethod("listerPatientsEnAttente");
+            java.lang.reflect.Method methode = patientDAO.getClass().getMethod("listerPatientsEnAttente");
             Object resultat = methode.invoke(patientDAO);
 
             if (resultat instanceof Iterable<?>) {
@@ -78,7 +77,7 @@ public class GestionnaireUrgences {
                     }
                 }
             }
-        } catch (Exception _) {
+        } catch (Exception exception) {
             filePatients.clear();
         }
     }
@@ -89,9 +88,10 @@ public class GestionnaireUrgences {
         }
 
         try {
-            Method methode = patientDAO.getClass().getMethod("ajouterPatient", Patient.class);
+            java.lang.reflect.Method methode = patientDAO.getClass().getMethod("ajouterPatient", Patient.class);
             methode.invoke(patientDAO, patient);
-        } catch (Exception _) {
+        } catch (Exception exception) {
+            // La persistance n'est pas encore implémentée dans le skeleton du projet.
         }
     }
 }
