@@ -7,7 +7,7 @@ package modele;
  * (PriorityQueue, Collections.sort, TreeSet) selon la sévérité de la
  * pathologie, puis selon l'heure d'arrivée en cas d'égalité de priorité.
  */
-public class Patient {
+public class Patient implements Comparable<Patient> {
 
 
     /**
