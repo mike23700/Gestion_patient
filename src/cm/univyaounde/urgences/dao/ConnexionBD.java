@@ -1,5 +1,11 @@
 package dao;
 
+import util.ConfigChargeur;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+
 /**
  * Centralise l'ouverture d'une connexion JDBC vers MySQL.
  *
@@ -8,6 +14,8 @@ package dao;
  */
 public class ConnexionBD {
     // Empêche l'instanciation : classe utilitaire à méthode statique unique.
+    private ConnexionBD() {
+    }
 
     /**
      * Ouvre une nouvelle connexion à la base MySQL, en lisant
@@ -20,4 +28,20 @@ public class ConnexionBD {
      * mais on le fait quand même ci-dessous pour rester explicite et
      * éviter toute surprise selon la version du driver utilisée.
      */
+    public static Connection ouvrir() throws SQLException {
+        try {
+            Class.forName("com.mysql.cj.jdbc.Driver");
+        } catch (ClassNotFoundException e) {
+            throw new IllegalStateException(
+                    "Driver MySQL introuvable. Vérifie lib/mysql-connector-j-8.4.0.jar dans le classpath.",
+                    e
+            );
+        }
+
+        String url = ConfigChargeur.getProprieteObligatoire("db.url");
+        String utilisateur = ConfigChargeur.getProprieteObligatoire("db.user");
+        String motDePasse = ConfigChargeur.getProprieteObligatoire("db.password");
+
+        return DriverManager.getConnection(url, utilisateur, motDePasse);
+    }
 }
