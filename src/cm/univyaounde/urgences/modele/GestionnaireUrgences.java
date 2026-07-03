@@ -1,5 +1,6 @@
 package modele;
 
+import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.PriorityQueue;
@@ -67,7 +68,7 @@ public class GestionnaireUrgences {
         }
 
         try {
-            java.lang.reflect.Method methode = patientDAO.getClass().getMethod("listerPatientsEnAttente");
+            Method methode = patientDAO.getClass().getMethod("listerPatientsEnAttente");
             Object resultat = methode.invoke(patientDAO);
 
             if (resultat instanceof Iterable<?>) {
@@ -77,7 +78,7 @@ public class GestionnaireUrgences {
                     }
                 }
             }
-        } catch (Exception exception) {
+        } catch (Exception _) {
             filePatients.clear();
         }
     }
@@ -88,9 +89,9 @@ public class GestionnaireUrgences {
         }
 
         try {
-            java.lang.reflect.Method methode = patientDAO.getClass().getMethod("ajouterPatient", Patient.class);
+            Method methode = patientDAO.getClass().getMethod("ajouterPatient", Patient.class);
             methode.invoke(patientDAO, patient);
-        } catch (Exception exception) {
+        } catch (Exception _) {
         }
     }
 }
