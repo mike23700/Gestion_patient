@@ -23,6 +23,18 @@ public class GestionnaireUrgences {
         this.filePatients = new PriorityQueue<>();
     }
 
+    public void chargerDepuisBaseDeDonnees() {
+        rechargerDepuisBase();
+    }
+
+    public int getNombreEnAttente() {
+        return filePatients.size();
+    }
+
+    public void admettrePatient(Patient patient) {
+        ajouterPatient(patient);
+    }
+
     /**
      * Ajoute un nouveau patient à la fois en mémoire (file de priorité)
      * et en persistance (base de données).
@@ -67,16 +79,8 @@ public class GestionnaireUrgences {
         }
 
         try {
-            java.lang.reflect.Method methode = patientDAO.getClass().getMethod("listerPatientsEnAttente");
-            Object resultat = methode.invoke(patientDAO);
-
-            if (resultat instanceof Iterable<?>) {
-                for (Object element : (Iterable<?>) resultat) {
-                    if (element instanceof Patient) {
-                        filePatients.add((Patient) element);
-                    }
-                }
-            }
+            List<Patient> patients = patientDAO.trouverEnAttente();
+            filePatients.addAll(patients);
         } catch (Exception exception) {
             filePatients.clear();
         }
@@ -88,8 +92,7 @@ public class GestionnaireUrgences {
         }
 
         try {
-            java.lang.reflect.Method methode = patientDAO.getClass().getMethod("ajouterPatient", Patient.class);
-            methode.invoke(patientDAO, patient);
+            patientDAO.ajouter(patient);
         } catch (Exception exception) {
             // La persistance n'est pas encore implémentée dans le skeleton du projet.
         }

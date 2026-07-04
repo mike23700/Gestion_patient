@@ -1,40 +1,35 @@
 package cm.univyaounde.urgences;
 
-import modele.NiveauPriorite;
-import modele.Patient;
-import thread.EcouteurHorloge;
-import thread.ThreadHorloge;
-
-import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
-import java.util.LinkedList;
-import java.util.Queue;
+import javax.swing.UIManager;
 
-public class App implements EcouteurHorloge {
+import ihm.FenetrePrincipale;
 
-    private final JLabel labelTempsAttente = new JLabel("Temps d'attente moyen : 0 min");
+
+
+/**
+ * Point d'entrée de l'application UrgencesApp.
+ *
+ * Toute initialisation Swing se fait impérativement sur l'Event
+ * Dispatch Thread (EDT), c'est pourquoi on utilise SwingUtilities.invokeLater().
+ */
+public class App {
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new App().demarrer());
-    }
+        // Utiliser le look-and-feel du système d'exploitation
+        // (Windows sur Windows, GTK sur Linux) pour une apparence native
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception _) {
+            // Si le LnF système est indisponible, on garde le LnF par défaut (Metal)
+            System.err.println("Look-and-Feel système indisponible, utilisation du LnF par défaut.");
+        }
 
-    public void demarrer() {
-        Queue<Patient> salleDattente = new LinkedList<>();
-        salleDattente.add(new Patient("Dupont", "Alice", NiveauPriorite.ROUGE, "Douleur thoracique"));
-
-        ThreadHorloge threadHorloge = new ThreadHorloge(labelTempsAttente, salleDattente);
-        threadHorloge.ajouterEcouteur(this);
-        threadHorloge.demarrer();
-
-        System.out.println("Horloge démarrée. L'application écoute les mises à jour du temps d'attente.");
-    }
-
-    @Override
-    public void actualiserTempsAttenteMoyen(long tempsAttenteMoyenSecondes, int nombrePatientsEnAttente) {
-        System.out.printf(
-                "Mise à jour horloge : %d seconde(s) en moyenne pour %d patient(s) en attente%n",
-                tempsAttenteMoyenSecondes,
-                nombrePatientsEnAttente
-        );
+        // Lancer toute la création de l'IHM sur l'EDT
+        SwingUtilities.invokeLater(() -> {
+            FenetrePrincipale fenetre = new FenetrePrincipale();
+            fenetre.setVisible(true);
+            fenetre.demarrer(); // chargement BDD + démarrage du thread horloge
+        });
     }
 }

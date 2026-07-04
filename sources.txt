@@ -1,0 +1,17 @@
+src/cm/univyaounde/urgences/thread/EcouteurHorloge.java
+src/cm/univyaounde/urgences/thread/ThreadHorloge.java
+src/cm/univyaounde/urgences/util/ConfigChargeur.java
+src/cm/univyaounde/urgences/exception/PatientInvalideException.java
+src/cm/univyaounde/urgences/modele/Patient.java
+src/cm/univyaounde/urgences/modele/GestionnaireUrgences.java
+src/cm/univyaounde/urgences/modele/NiveauPriorite.java
+src/cm/univyaounde/urgences/App.java
+src/cm/univyaounde/urgences/dao/PatientDAO.java
+src/cm/univyaounde/urgences/dao/ConnexionBD.java
+src/cm/univyaounde/urgences/dao/PatientDAOImpl.java
+src/cm/univyaounde/urgences/ihm/FenetrePrincipale.java
+src/cm/univyaounde/urgences/ihm/ModeleTablePatients.java
+src/cm/univyaounde/urgences/ihm/RenduPriorite.java
+src/cm/univyaounde/urgences/ihm/PanneauTableau.java
+src/cm/univyaounde/urgences/ihm/FormulaireAdmission.java
+src/cm/univyaounde/urgences/ihm/PanneauCommandes.java

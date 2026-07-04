@@ -48,6 +48,10 @@ public class Patient implements Comparable<Patient> {
         setMotifAdmission(motifAdmission);
     }
 
+    public Patient(String id, String nom, String prenom, NiveauPriorite priorite, String motifAdmission) {
+        this(id, nom, prenom, priorite, LocalDateTime.now(), motifAdmission, false);
+    }
+
     /**
      * Compare ce patient à un autre selon la règle métier :
      * 1) le niveau de priorité (ROUGE avant ORANGE avant VERT)
@@ -85,6 +89,10 @@ public class Patient implements Comparable<Patient> {
 
     public String getPrenom() {
         return prenom;
+    }
+
+    public String getNomComplet() {
+        return nom + " " + prenom;
     }
 
     public void setPrenom(String prenom) {

@@ -1,5 +1,6 @@
 package thread;
 
+import modele.GestionnaireUrgences;
 import modele.Patient;
 
 import javax.swing.JLabel;
@@ -14,12 +15,22 @@ public class ThreadHorloge {
 
     private final JLabel labelAffichage;
     private final Queue<Patient> salleDattente;
+    private final GestionnaireUrgences gestionnaire;
     private final Timer timer;
     private final List<EcouteurHorloge> ecouteurs = new ArrayList<>();
 
     public ThreadHorloge(JLabel labelAffichage, Queue<Patient> salleDattente) {
+        this(labelAffichage, salleDattente, null);
+    }
+
+    public ThreadHorloge(GestionnaireUrgences gestionnaire) {
+        this(null, null, gestionnaire);
+    }
+
+    private ThreadHorloge(JLabel labelAffichage, Queue<Patient> salleDattente, GestionnaireUrgences gestionnaire) {
         this.labelAffichage = labelAffichage;
         this.salleDattente = salleDattente;
+        this.gestionnaire = gestionnaire;
 
         this.timer = new Timer(1000, e -> calculerEtAfficherMoyenne());
     }
@@ -40,17 +51,21 @@ public class ThreadHorloge {
         }
     }
 
+    public void start() {
+        demarrer();
+    }
+
     public void arreter() {
         timer.stop();
     }
 
     private void calculerEtAfficherMoyenne() {
-        if (labelAffichage == null) {
-            return;
-        }
+        List<Patient> patientsEnAttente = obtenirPatientsEnAttente();
 
-        if (salleDattente == null || salleDattente.isEmpty()) {
-            labelAffichage.setText("Temps d'attente moyen : 0 min");
+        if (patientsEnAttente.isEmpty()) {
+            if (labelAffichage != null) {
+                labelAffichage.setText("Temps d'attente moyen : 0 min");
+            }
             notifierEcouteurs(0, 0);
             return;
         }
@@ -58,14 +73,26 @@ public class ThreadHorloge {
         long sommeMinutes = 0;
         LocalDateTime maintenant = LocalDateTime.now();
 
-        for (Patient patient : salleDattente) {
+        for (Patient patient : patientsEnAttente) {
             Duration duree = Duration.between(patient.getHeureArrivee(), maintenant);
             sommeMinutes += Math.max(0, duree.toMinutes());
         }
 
-        long moyenne = sommeMinutes / salleDattente.size();
-        labelAffichage.setText("Temps d'attente moyen : " + moyenne + " min");
-        notifierEcouteurs(moyenne * 60, salleDattente.size());
+        long moyenne = sommeMinutes / patientsEnAttente.size();
+        if (labelAffichage != null) {
+            labelAffichage.setText("Temps d'attente moyen : " + moyenne + " min");
+        }
+        notifierEcouteurs(moyenne * 60, patientsEnAttente.size());
+    }
+
+    private List<Patient> obtenirPatientsEnAttente() {
+        if (salleDattente != null && !salleDattente.isEmpty()) {
+            return new ArrayList<>(salleDattente);
+        }
+        if (gestionnaire != null) {
+            return gestionnaire.getPatientsEnAttente();
+        }
+        return new ArrayList<>();
     }
 
     private void notifierEcouteurs(long tempsAttenteMoyenSecondes, int nombrePatientsEnAttente) {
