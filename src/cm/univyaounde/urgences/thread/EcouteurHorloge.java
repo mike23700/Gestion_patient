@@ -9,7 +9,7 @@ package thread;
  * anonyme ou une lambda) et l'enregistre auprès de ThreadHorloge.
  */
 public interface EcouteurHorloge {
-     /**
+    /**
      * Appelé par ThreadHorloge chaque fois qu'un nouveau temps
      * d'attente moyen est calculé.
      *
@@ -17,5 +17,5 @@ public interface EcouteurHorloge {
      *                                  des patients actuellement en salle d'attente
      * @param nombrePatientsEnAttente   nombre de patients actuellement en file
      */
-    
+    void actualiserTempsAttenteMoyen(long tempsAttenteMoyenSecondes, int nombrePatientsEnAttente);
 }
