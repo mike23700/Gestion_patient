@@ -1,10 +1,10 @@
-package modele;
+package cm.univyaounde.urgences.modele;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.PriorityQueue;
 
-import dao.PatientDAO;
+import cm.univyaounde.urgences.dao.PatientDAO;
 
 /**
  * Classe métier centrale : gère la file d'attente des patients en
@@ -51,10 +51,19 @@ public class GestionnaireUrgences {
     /**
      * Extrait et retourne le patient le plus urgent de la file
      * (utilisé par le bouton "Appeler prochain patient" de l'IHM).
+     * Archive aussi le patient en base de données.
      * Retourne null si la file est vide.
      */
     public Patient appelerProchainPatient() {
-        return filePatients.isEmpty() ? null : filePatients.poll();
+        Patient patient = filePatients.isEmpty() ? null : filePatients.poll();
+        if (patient != null && patientDAO != null) {
+            try {
+                patientDAO.archiver(patient);
+            } catch (Exception exception) {
+                // Échec silencieux de l'archivage
+            }
+        }
+        return patient;
     }
 
     /**

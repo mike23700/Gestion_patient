@@ -1,4 +1,4 @@
-package exception;
+package cm.univyaounde.urgences.exception;
 
 
 /**

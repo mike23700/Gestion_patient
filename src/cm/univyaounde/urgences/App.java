@@ -3,7 +3,9 @@ package cm.univyaounde.urgences;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
-import ihm.FenetrePrincipale;
+import cm.univyaounde.urgences.ihm.FenetrePrincipale;
+
+
 
 
 

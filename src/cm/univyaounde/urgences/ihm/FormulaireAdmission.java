@@ -1,4 +1,4 @@
-package ihm;
+package cm.univyaounde.urgences.ihm;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -17,9 +17,11 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
-import exception.PatientInvalideException;
-import modele.NiveauPriorite;
-import modele.Patient;
+import cm.univyaounde.urgences.exception.PatientInvalideException;
+import cm.univyaounde.urgences.modele.NiveauPriorite;
+import cm.univyaounde.urgences.modele.Patient;
+
+
 
 
 /**

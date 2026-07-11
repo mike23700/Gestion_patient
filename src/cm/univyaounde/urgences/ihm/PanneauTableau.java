@@ -1,4 +1,4 @@
-package ihm;
+package cm.univyaounde.urgences.ihm;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -14,7 +14,9 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 
-import modele.Patient;
+import cm.univyaounde.urgences.modele.Patient;
+
+
 
 
 

@@ -1,12 +1,14 @@
-package ihm;
+package cm.univyaounde.urgences.ihm;
 
 import java.awt.Color;
 import java.awt.Component;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableCellRenderer;
 
-import modele.NiveauPriorite;
-import modele.Patient;
+import cm.univyaounde.urgences.modele.NiveauPriorite;
+import cm.univyaounde.urgences.modele.Patient;
+
+
 
 
 /**

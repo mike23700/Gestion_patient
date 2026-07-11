@@ -1,4 +1,4 @@
-package ihm;
+package cm.univyaounde.urgences.ihm;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -15,10 +15,10 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 
-import dao.PatientDAOImpl;
-import modele.GestionnaireUrgences;
-import thread.EcouteurHorloge;
-import thread.ThreadHorloge;
+import cm.univyaounde.urgences.dao.PatientDAOImpl;
+import cm.univyaounde.urgences.modele.GestionnaireUrgences;
+import cm.univyaounde.urgences.thread.EcouteurHorloge;
+import cm.univyaounde.urgences.thread.ThreadHorloge;
 
 
 

@@ -1,9 +1,11 @@
-package modele;
-
-import exception.PatientInvalideException;
+package cm.univyaounde.urgences.modele;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
+
+import cm.univyaounde.urgences.exception.PatientInvalideException;
+
+
 
 /**
  * Représente un patient admis aux urgences.

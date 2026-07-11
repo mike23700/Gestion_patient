@@ -7,4 +7,4 @@ fi
 mkdir -p bin
 find src -name "*.java" > sources.txt
 javac -cp "$JAR" -d bin -sourcepath src @sources.txt && \
-java -cp "bin:resources:$JAR" cm.univyaounde.urgences.App
+java -cp "bin:resources:$JAR" App

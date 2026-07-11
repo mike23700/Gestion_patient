@@ -1,9 +1,11 @@
-package dao;
+package cm.univyaounde.urgences.dao;
 
-import modele.Patient;
+
 
 import java.sql.SQLException;
 import java.util.List;
+
+import cm.univyaounde.urgences.modele.Patient;
 
 /**
  * Contrat (pattern DAO) pour la persistance des patients.

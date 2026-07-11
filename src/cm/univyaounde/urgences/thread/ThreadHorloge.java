@@ -1,10 +1,13 @@
-package thread;
+package cm.univyaounde.urgences.thread;
 
-import modele.GestionnaireUrgences;
-import modele.Patient;
+
 
 import javax.swing.JLabel;
 import javax.swing.Timer;
+
+import cm.univyaounde.urgences.modele.GestionnaireUrgences;
+import cm.univyaounde.urgences.modele.Patient;
+
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.ArrayList;

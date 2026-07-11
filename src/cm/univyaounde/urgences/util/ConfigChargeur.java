@@ -1,4 +1,4 @@
-package util;
+package cm.univyaounde.urgences.util;
 
 import java.io.IOException;
 import java.io.InputStream;

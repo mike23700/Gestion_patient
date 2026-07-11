@@ -1,4 +1,4 @@
-package thread;
+package cm.univyaounde.urgences.thread;
 
 /**
  * Interface d'écoute (pattern Observer) permettant à l'IHM de se faire

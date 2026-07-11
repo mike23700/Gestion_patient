@@ -1,4 +1,4 @@
-package modele;
+package cm.univyaounde.urgences.modele;
 
 
 /**

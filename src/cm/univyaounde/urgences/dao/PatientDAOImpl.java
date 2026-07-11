@@ -1,7 +1,4 @@
-package dao;
-
-import modele.NiveauPriorite;
-import modele.Patient;
+package cm.univyaounde.urgences.dao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -11,6 +8,9 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+
+import cm.univyaounde.urgences.modele.NiveauPriorite;
+import cm.univyaounde.urgences.modele.Patient;
 
 /**
  * Implémentation JDBC de PatientDAO, utilisant des requêtes préparées

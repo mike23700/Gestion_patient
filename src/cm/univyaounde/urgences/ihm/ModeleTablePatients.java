@@ -1,4 +1,4 @@
-package ihm;
+package cm.univyaounde.urgences.ihm;
 
 
 import java.time.format.DateTimeFormatter;
@@ -6,7 +6,9 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
-import modele.Patient;
+import cm.univyaounde.urgences.modele.Patient;
+
+
 
 /**
  * Modèle de données pour la JTable des patients.

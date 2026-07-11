@@ -1,4 +1,4 @@
-package ihm;
+package cm.univyaounde.urgences.ihm;
 
 
 import java.awt.Color;
@@ -13,8 +13,10 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
-import modele.GestionnaireUrgences;
-import modele.Patient;
+import cm.univyaounde.urgences.modele.GestionnaireUrgences;
+import cm.univyaounde.urgences.modele.Patient;
+
+
 
 
 /**
